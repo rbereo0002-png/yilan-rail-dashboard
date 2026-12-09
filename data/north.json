@@ -1010,83 +1010,185 @@
     },
     {
       "id": "north-yilan-hsr-transfer-revision-1151127",
-      "category": "交辦待辦",
       "name": "同月臺轉乘同高程方案－11/20研討會修正提報",
-      "targetDate": "2026-11-27",
-      "internalTargetDate": "",
-      "source": "115/11/20「臺鐵宜蘭新站與高鐵宜蘭站同月臺轉乘方案」研討會議紀錄（上傳1153202038-002.xml）第六點（一）至（九），以115/11/23鐵道東土字第1153202038號函核發（來源1153202038-001.xml；使用者確認）",
+      "note": "11/20已完成本次方案研討（非方案核定）。請世曦會同PCM、中興於115/11/27前依會議9項結論修正提報。主要線形偏移縮減、蘭陽溪橋高程、車站整體規劃及分階段啟用、臨時站與軌道切換、橫渡線及橋型、臺電管線、都市計畫、初估新增臺鐵直接工程費24.5億元與分攤等，均應檢討；經大致確認後，再報鐵道局確認方案原則。此11/27為新的修正提報期限，不影響10/12初版與11/06版本歷史里程碑。會議紀錄已於115/11/23以鐵道東土字第1153202038號函核發。；世曦115/11/26世曦鐵道字第1150052089號函送同月臺轉乘構想專案評估及配置方案（修正版），依115/11/23鐵道東土字第1153202038號函會議紀錄辦理，較11/27期限提前1日提送。附件另以電子郵件送分局承辦人及PCM；本次僅取得函文，尚未查核修正版內容、9項結論落實情形或方案核定。",
       "scope": "北段／宜蘭新站－高鐵宜蘭站界面；世曦主辦，PCM林同棪及南段中興共同研議",
-      "status": "待修正提報；方案尚未報局確認",
-      "actualDate": "",
-      "actualNote": "",
-      "note": "11/20已完成本次方案研討（非方案核定）。請世曦會同PCM、中興於115/11/27前依會議9項結論修正提報。主要線形偏移縮減、蘭陽溪橋高程、車站整體規劃及分階段啟用、臨時站與軌道切換、橫渡線及橋型、臺電管線、都市計畫、初估新增臺鐵直接工程費24.5億元與分攤等，均應檢討；經大致確認後，再報鐵道局確認方案原則。此11/27為新的修正提報期限，不影響10/12初版與11/06版本歷史里程碑。會議紀錄已於115/11/23以鐵道東土字第1153202038號函核發。",
+      "source": "115/11/20「臺鐵宜蘭新站與高鐵宜蘭站同月臺轉乘方案」研討會議紀錄（上傳1153202038-002.xml）第六點（一）至（九），以115/11/23鐵道東土字第1153202038號函核發（來源1153202038-001.xml；使用者確認）",
+      "status": "已提送／待審查；方案尚未報局確認",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "reason": "依115/11/26世曦來函登錄",
+          "previous": {
+            "id": "north-yilan-hsr-transfer-revision-1151127",
+            "name": "同月臺轉乘同高程方案－11/20研討會修正提報",
+            "note": "11/20已完成本次方案研討（非方案核定）。請世曦會同PCM、中興於115/11/27前依會議9項結論修正提報。主要線形偏移縮減、蘭陽溪橋高程、車站整體規劃及分階段啟用、臨時站與軌道切換、橫渡線及橋型、臺電管線、都市計畫、初估新增臺鐵直接工程費24.5億元與分攤等，均應檢討；經大致確認後，再報鐵道局確認方案原則。此11/27為新的修正提報期限，不影響10/12初版與11/06版本歷史里程碑。會議紀錄已於115/11/23以鐵道東土字第1153202038號函核發。",
+            "scope": "北段／宜蘭新站－高鐵宜蘭站界面；世曦主辦，PCM林同棪及南段中興共同研議",
+            "source": "115/11/20「臺鐵宜蘭新站與高鐵宜蘭站同月臺轉乘方案」研討會議紀錄（上傳1153202038-002.xml）第六點（一）至（九），以115/11/23鐵道東土字第1153202038號函核發（來源1153202038-001.xml；使用者確認）",
+            "status": "待修正提報；方案尚未報局確認",
+            "category": "交辦待辦",
+            "children": [
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-1",
+                "name": "臺鐵／高鐵線形偏移及橋梁施工空間",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "檢討臺鐵東移約15公尺、高鐵東移約17公尺及新舊橋面間距約2.2公尺；儘量縮小偏移，確認橋梁基礎、樁基與施工機具空間"
+              },
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-2",
+                "name": "蘭陽溪橋與防洪高程",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "朝臺鐵高程先行控制、高鐵配合調整方向檢討，補充橋下淨高、車站防洪及縱坡改善效益"
+              },
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-3",
+                "name": "高鐵及臺鐵整體車站／分階段啟用",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "視為一個完整車站規劃，檢討臺鐵宜蘭新站同步啟用、第一階段兩股道通過不停靠、後續月臺股道及屋頂施工安全"
+              },
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-4",
+                "name": "既有宜蘭站臨時站及軌道切換",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "評估既有宜蘭站部分作臨時站、分階段切換與新建，檢討臨時軌永久軌跨越及經費"
+              },
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-5",
+                "name": "宜蘭站南端橫渡線及跨越橋型",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "依八字形橫渡線曲率、速率及營運需求檢討，並比較門架、偏心單柱或其他橋型"
+              },
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-6",
+                "name": "臺電變電所地下管線及用地",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "優先確認地下電纜及管路、迴避與圖資套繪，必要時洽臺電協調"
+              },
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-7",
+                "name": "都市計畫及高鐵車站專用區",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "及早檢討東移所需都市計畫變更，儘量維持高鐵車站專用區規劃與面積需求"
+              },
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-8",
+                "name": "工程費與分攤",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "臺鐵直接工程費增加初估約24.5億元，應連同用地、拆遷及其他費用檢討；費用歸屬朝高鐵計畫負擔方向研議，尚未最終核定"
+              },
+              {
+                "id": "north-yilan-hsr-transfer-revision-1151127-issue-9",
+                "name": "修正方案提報及報局確認",
+                "status": "待檢討／待修正",
+                "actualDate": "",
+                "actualNote": "世曦會同PCM及中興於115/11/27前提出修正；內容大致確認後再將主要方案原則報局確認"
+              }
+            ],
+            "meetingId": "north-meeting-1151120-transfer-elevation",
+            "actualDate": "",
+            "actualNote": "",
+            "targetDate": "2026-11-27",
+            "internalTargetDate": "",
+            "precedingControlId": "north-yilan-hsr-transfer-revised-analysis-1151106"
+          }
+        }
+      ],
+      "category": "交辦待辦",
       "children": [
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-1",
           "name": "臺鐵／高鐵線形偏移及橋梁施工空間",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "檢討臺鐵東移約15公尺、高鐵東移約17公尺及新舊橋面間距約2.2公尺；儘量縮小偏移，確認橋梁基礎、樁基與施工機具空間",
-          "status": "待檢討／待修正"
+          "actualNote": "檢討臺鐵東移約15公尺、高鐵東移約17公尺及新舊橋面間距約2.2公尺；儘量縮小偏移，確認橋梁基礎、樁基與施工機具空間"
         },
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-2",
           "name": "蘭陽溪橋與防洪高程",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "朝臺鐵高程先行控制、高鐵配合調整方向檢討，補充橋下淨高、車站防洪及縱坡改善效益",
-          "status": "待檢討／待修正"
+          "actualNote": "朝臺鐵高程先行控制、高鐵配合調整方向檢討，補充橋下淨高、車站防洪及縱坡改善效益"
         },
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-3",
           "name": "高鐵及臺鐵整體車站／分階段啟用",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "視為一個完整車站規劃，檢討臺鐵宜蘭新站同步啟用、第一階段兩股道通過不停靠、後續月臺股道及屋頂施工安全",
-          "status": "待檢討／待修正"
+          "actualNote": "視為一個完整車站規劃，檢討臺鐵宜蘭新站同步啟用、第一階段兩股道通過不停靠、後續月臺股道及屋頂施工安全"
         },
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-4",
           "name": "既有宜蘭站臨時站及軌道切換",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "評估既有宜蘭站部分作臨時站、分階段切換與新建，檢討臨時軌永久軌跨越及經費",
-          "status": "待檢討／待修正"
+          "actualNote": "評估既有宜蘭站部分作臨時站、分階段切換與新建，檢討臨時軌永久軌跨越及經費"
         },
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-5",
           "name": "宜蘭站南端橫渡線及跨越橋型",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "依八字形橫渡線曲率、速率及營運需求檢討，並比較門架、偏心單柱或其他橋型",
-          "status": "待檢討／待修正"
+          "actualNote": "依八字形橫渡線曲率、速率及營運需求檢討，並比較門架、偏心單柱或其他橋型"
         },
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-6",
           "name": "臺電變電所地下管線及用地",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "優先確認地下電纜及管路、迴避與圖資套繪，必要時洽臺電協調",
-          "status": "待檢討／待修正"
+          "actualNote": "優先確認地下電纜及管路、迴避與圖資套繪，必要時洽臺電協調"
         },
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-7",
           "name": "都市計畫及高鐵車站專用區",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "及早檢討東移所需都市計畫變更，儘量維持高鐵車站專用區規劃與面積需求",
-          "status": "待檢討／待修正"
+          "actualNote": "及早檢討東移所需都市計畫變更，儘量維持高鐵車站專用區規劃與面積需求"
         },
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-8",
           "name": "工程費與分攤",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "臺鐵直接工程費增加初估約24.5億元，應連同用地、拆遷及其他費用檢討；費用歸屬朝高鐵計畫負擔方向研議，尚未最終核定",
-          "status": "待檢討／待修正"
+          "actualNote": "臺鐵直接工程費增加初估約24.5億元，應連同用地、拆遷及其他費用檢討；費用歸屬朝高鐵計畫負擔方向研議，尚未最終核定"
         },
         {
           "id": "north-yilan-hsr-transfer-revision-1151127-issue-9",
           "name": "修正方案提報及報局確認",
+          "status": "待檢討／待修正",
           "actualDate": "",
-          "actualNote": "世曦會同PCM及中興於115/11/27前提出修正；內容大致確認後再將主要方案原則報局確認",
-          "status": "待檢討／待修正"
+          "actualNote": "世曦會同PCM及中興於115/11/27前提出修正；內容大致確認後再將主要方案原則報局確認"
         }
       ],
-      "precedingControlId": "north-yilan-hsr-transfer-revised-analysis-1151106",
-      "meetingId": "north-meeting-1151120-transfer-elevation"
+      "meetingId": "north-meeting-1151120-transfer-elevation",
+      "actualDate": "2026-11-26",
+      "actualNote": "世曦115/11/26世曦鐵道字第1150052089號函送同月臺轉乘構想專案評估及配置方案（修正版），依115/11/23鐵道東土字第1153202038號函會議紀錄辦理，較11/27期限提前1日提送。附件另以電子郵件送分局承辦人及PCM；本次僅取得函文，尚未查核修正版內容、9項結論落實情形或方案核定。",
+      "targetDate": "2026-11-27",
+      "progressStage": "修正版已提送，待審查",
+      "correspondence": [
+        {
+          "note": "附件另送；不認定實際收文日期或內容審查結果。",
+          "type": "廠商函送修正版",
+          "issuer": "台灣世曦工程顧問股份有限公司",
+          "subject": "臺鐵宜蘭新站與高鐵宜蘭站同月臺轉乘構想專案評估及配置方案(修正版)",
+          "recipient": "交通部鐵道局東部工程分局、林同棪工程顧問股份有限公司",
+          "sourceFile": "1150052089(2).di",
+          "documentDate": "2026-11-26",
+          "documentNumber": "世曦鐵道字第1150052089號",
+          "registeredDate": "2026-12-09"
+        }
+      ],
+      "lastProgressDate": "2026-11-26",
+      "progressEvidence": "世曦鐵道字第1150052089號",
+      "internalTargetDate": "",
+      "precedingControlId": "north-yilan-hsr-transfer-revised-analysis-1151106"
     },
     {
       "id": "north-cv01-accelerated-cost-review-report",
