@@ -54,7 +54,16 @@ test('the submission of an unresolved transfer study or held meeting is not prem
  assert.ok(!north.dashboard.executiveItems.some(x=>x.id===transfer.id));
  const next=north.kpiControls.find(x=>x.id==='north-yilan-hsr-transfer-revision-1151127');
  assert.equal(next.due,'2026-11-27');
- assert.equal(next.actualDate,'');
+ assert.equal(next.actualDate,'2026-11-26');
+ assert.equal(next.actualMilestoneReached,false);
+ const after=m('north','2026-12-09');
+ const submitted=after.kpiControls.find(x=>x.id===next.id);
+ assert.equal(submitted.actualMilestoneReached,true);
+ assert.equal(submitted.followUpOpen,true);
+ assert.equal(submitted.computedStatus,'後續列管');
+ assert.equal(submitted.closedDate,'');
+ assert.equal(submitted.children.length,9);
+ assert.ok(after.dashboard.executiveItems.some(x=>x.id===submitted.id));
  assert.ok(north.dashboard.executiveItems.some(x=>x.id===next.id));
  const meeting=north.kpiControls.find(x=>x.id==='north-pcm-1151102-meeting');
  assert.equal(meeting.followUpOpen,true);
