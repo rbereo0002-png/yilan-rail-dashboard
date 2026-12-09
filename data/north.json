@@ -60,29 +60,51 @@
   "kpiControls": [
     {
       "id": "north-2027-key-preliminary-basic-submit",
-      "category": "116年度重點工作管考",
       "name": "北段先期工程基本設計成果提出",
-      "targetDate": "2027-01-31",
-      "internalTargetDate": "",
-      "source": "RBH-2-C08-04-年度重點工作管考表",
-      "scope": "北段",
+      "note": "廠商承諾116/1/31前提送，分局內部趕辦116/2/28，鐵道局管控116/3/31（局審查中）。協調鐵道局業務組室於設計階段預先參與工作層級會議收斂意見，加速後續簽審。 辦理單位：設計、專管、分局土建科",
+      "scope": "北段先期工程 CV01",
+      "source": "116年度先期工程趕辦－分局內管制時程表（檔名1151111，表頭116.11.10待確認） 第1頁",
       "status": "",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "reason": "新版趕辦管制，保留廠商承諾與原始資料",
+          "previous": {
+            "id": "north-2027-key-preliminary-basic-submit",
+            "name": "北段先期工程基本設計成果提出",
+            "note": "管考表列為116年度重點工作；與契約規定不一致時，以本項作為KPI另案列管，不連動契約期限。",
+            "scope": "北段",
+            "source": "RBH-2-C08-04-年度重點工作管考表",
+            "status": "",
+            "category": "116年度重點工作管考",
+            "actualDate": "",
+            "actualNote": "",
+            "targetDate": "2027-01-31",
+            "internalTargetDate": ""
+          }
+        }
+      ],
+      "category": "116年度重點工作管考",
       "actualDate": "",
       "actualNote": "",
-      "note": "管考表列為116年度重點工作；與契約規定不一致時，以本項作為KPI另案列管，不連動契約期限。"
+      "targetDate": "2027-01-31",
+      "branchTargetDate": "2027-02-28",
+      "bureauTargetDate": "2027-03-31",
+      "internalTargetDate": "",
+      "contractorCommitmentDate": "2027-01-31"
     },
     {
       "id": "north-2027-key-preliminary-detail-approval",
-      "category": "116年度重點工作管考",
       "name": "北段先期工程細部設計成果核定",
-      "targetDate": "2027-06-30",
-      "internalTargetDate": "",
-      "source": "RBH-2-C08-04-年度重點工作管考表",
+      "note": "管考表列為116年度重點工作；北段先期工程時程與北段設計監造契約/工作範疇不同，單獨列管。；新版細設成果提出分局目標同為116/6/30，原核定目標與提送目標衝突，待檢討，不逕行覆蓋。",
       "scope": "北段",
+      "source": "RBH-2-C08-04-年度重點工作管考表",
       "status": "",
+      "category": "116年度重點工作管考",
       "actualDate": "",
       "actualNote": "",
-      "note": "管考表列為116年度重點工作；北段先期工程時程與北段設計監造契約/工作範疇不同，單獨列管。"
+      "targetDate": "2027-06-30",
+      "internalTargetDate": ""
     },
     {
       "id": "north-2027-key-main-basic-submit",
@@ -99,16 +121,37 @@
     },
     {
       "id": "north-2027-procurement-preliminary-notice",
-      "category": "116年度預定發包管制",
-      "name": "北段先期工程公告",
-      "targetDate": "2027-07-31",
-      "internalTargetDate": "",
-      "source": "RBH-2-C08-03-年度預定發包標案時程管制表",
-      "scope": "北段先期工程",
+      "name": "北段先期工程公告招標",
+      "note": "鐵道局管控日期尚在審查中；分局趕辦為內部目標。建議經費審議期間提前公開閱覽；正式公告招標須於經費審議獲同意及細設核定後辦理。116/9/1提前於局控期限且晚於分局經費審議目標，但非無條件可公告。 辦理單位：分局土建科、鐵道局",
+      "scope": "北段先期工程 CV01",
+      "source": "116年度先期工程趕辦－分局內管制時程表（檔名1151111，表頭116.11.10待確認） 第1頁",
       "status": "",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "reason": "新版趕辦管制，保留廠商承諾與原始資料",
+          "previous": {
+            "id": "north-2027-procurement-preliminary-notice",
+            "name": "北段先期工程公告",
+            "note": "來源表僅填列預定執行期程116/7/31，公告日期、決標日期、預算欄位空白，待確認後再補。",
+            "scope": "北段先期工程",
+            "source": "RBH-2-C08-03-年度預定發包標案時程管制表",
+            "status": "",
+            "category": "116年度預定發包管制",
+            "actualDate": "",
+            "actualNote": "",
+            "targetDate": "2027-07-31",
+            "internalTargetDate": ""
+          }
+        }
+      ],
+      "category": "先期工程趕辦（局審查中）",
       "actualDate": "",
       "actualNote": "",
-      "note": "來源表僅填列預定執行期程116/7/31，公告日期、決標日期、預算欄位空白，待確認後再補。"
+      "targetDate": "2027-10-31",
+      "branchTargetDate": "2027-09-01",
+      "bureauTargetDate": "2027-10-31",
+      "internalTargetDate": "2027-09-01"
     },
     {
       "id": "north-yilan-hsr-same-platform-meeting",
@@ -1044,6 +1087,81 @@
       ],
       "precedingControlId": "north-yilan-hsr-transfer-revised-analysis-1151106",
       "meetingId": "north-meeting-1151120-transfer-elevation"
+    },
+    {
+      "id": "north-cv01-accelerated-cost-review-report",
+      "name": "北段先期工程經費審議報告報上級審查",
+      "note": "鐵道局管控日期尚在審查中；分局趕辦為內部目標。局管控時間為報工程會；分局趕辦為報交通部，目標於116/4/15前報交通部轉陳工程會。 辦理單位：分局土建科、鐵道局",
+      "scope": "北段先期工程 CV01",
+      "source": "116年度先期工程趕辦－分局內管制時程表（檔名1151111，表頭116.11.10待確認） 第1頁",
+      "status": "",
+      "category": "先期工程趕辦（局審查中）",
+      "actualDate": "",
+      "actualNote": "",
+      "targetDate": "2027-05-31",
+      "branchTargetDate": "2027-04-15",
+      "bureauTargetDate": "2027-05-31",
+      "internalTargetDate": "2027-04-15"
+    },
+    {
+      "id": "north-cv01-accelerated-detailed-design-submit",
+      "name": "北段先期工程細部設計成果提出",
+      "note": "鐵道局管控日期尚在審查中；分局趕辦為內部目標。成果提出，非細部設計核定。 辦理單位：設計、專管、分局土建科",
+      "scope": "北段先期工程 CV01",
+      "source": "116年度先期工程趕辦－分局內管制時程表（檔名1151111，表頭116.11.10待確認） 第1頁",
+      "status": "",
+      "category": "先期工程趕辦（局審查中）",
+      "actualDate": "",
+      "actualNote": "",
+      "targetDate": "2027-07-31",
+      "branchTargetDate": "2027-06-30",
+      "bureauTargetDate": "2027-07-31",
+      "internalTargetDate": "2027-06-30"
+    },
+    {
+      "id": "north-cv01-accelerated-cost-review-agreement",
+      "name": "北段先期工程經費審議經工程會同意",
+      "note": "鐵道局管控日期尚在審查中；分局趕辦為內部目標。文件估計審查期程約4個月，需與4/15報交通部之轉陳及審查起算核對。 辦理單位：鐵道局、分局土建科",
+      "scope": "北段先期工程 CV01",
+      "source": "116年度先期工程趕辦－分局內管制時程表（檔名1151111，表頭116.11.10待確認） 第1頁",
+      "status": "",
+      "category": "先期工程趕辦（局審查中）",
+      "actualDate": "",
+      "actualNote": "",
+      "targetDate": "2027-09-30",
+      "branchTargetDate": "2027-08-15",
+      "bureauTargetDate": "2027-09-30",
+      "internalTargetDate": "2027-08-15"
+    },
+    {
+      "id": "north-cv01-accelerated-award",
+      "name": "北段先期工程決標",
+      "note": "鐵道局管控日期尚在審查中；分局趕辦為內部目標。預留約3個月辦理等標、開標、評選、決標及簽約作業；依使用者定義僅以決標登錄，不另設議價。 辦理單位：鐵道局",
+      "scope": "北段先期工程 CV01",
+      "source": "116年度先期工程趕辦－分局內管制時程表（檔名1151111，表頭116.11.10待確認） 第2頁",
+      "status": "",
+      "category": "先期工程趕辦（局審查中）",
+      "actualDate": "",
+      "actualNote": "",
+      "targetDate": "2028-01-31",
+      "branchTargetDate": "2027-11-30",
+      "bureauTargetDate": "2028-01-31",
+      "internalTargetDate": "2027-11-30"
+    },
+    {
+      "id": "north-cv01-accelerated-construction-start",
+      "name": "北段先期工程開工",
+      "note": "鐵道局管控日期尚在審查中；分局趕辦為內部目標。文件載決標後1個月內開工；分局趕辦日期以116/11/30決標為前提。 辦理單位：得標廠商、分局土建科",
+      "scope": "北段先期工程 CV01",
+      "source": "116年度先期工程趕辦－分局內管制時程表（檔名1151111，表頭116.11.10待確認） 第2頁",
+      "status": "",
+      "category": "先期工程趕辦（局審查中）",
+      "actualDate": "",
+      "actualNote": "",
+      "targetDate": "2028-03-31",
+      "branchTargetDate": "2027-12-31",
+      "bureauTargetDate": "2028-03-31",
+      "internalTargetDate": "2027-12-31"
     }
   ],
   "constructionPackages": [],
