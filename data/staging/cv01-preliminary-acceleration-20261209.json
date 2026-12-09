@@ -1,0 +1,100 @@
+{
+  "schema": "preliminary-acceleration-staging-v1",
+  "project": "宜蘭至羅東鐵路高架化計畫",
+  "scope": "北段CV01先期工程",
+  "controlCategory": "116年度先期工程趕辦（分局內部管理目標）",
+  "source": "1151111「宜蘭至羅東鐵路高架化計畫」116年度先期工程趕辦方案本分局內部管制時程.pdf",
+  "sourcePages": [
+    1,
+    2
+  ],
+  "sourceHeaderDate": "116.11.10（原稿表頭，與1151111檔名及目前日期不一致，待確認）",
+  "bureauScheduleStatus": "局審查中",
+  "notes": "本檔僅為 GitHub 開發分支的待入庫來源暫存，不是系統正式主檔或網頁發布副本；須經Supabase中央主檔revision核對後另行入庫及發布。不能覆蓋既有116年度KPI或契約期限。",
+  "items": [
+    {
+      "id": "north-cv01-accelerated-basic-design-submit",
+      "order": 1,
+      "name": "先期工程基本設計成果提出",
+      "bureauTargetDate": "2027-03-31",
+      "internalTargetDate": "2027-02-28",
+      "responsibleUnits": "設計、專管、分局土建科",
+      "note": "協調鐵道局業務組室於設計階段預先參與工作層級會議收斂意見，加速後續簽審。",
+      "status": "待辦",
+      "actualDate": "",
+      "sourcePage": 1
+    },
+    {
+      "id": "north-cv01-accelerated-cost-review-report",
+      "order": 2,
+      "name": "先期工程經費審議報告報上級審查",
+      "bureauTargetDate": "2027-05-31",
+      "internalTargetDate": "2027-04-15",
+      "responsibleUnits": "分局土建科、鐵道局",
+      "note": "局管控時間為報工程會；分局趕辦為報交通部，目標於116/4/15前報交通部轉陳工程會。",
+      "status": "待辦",
+      "actualDate": "",
+      "sourcePage": 1
+    },
+    {
+      "id": "north-cv01-accelerated-detailed-design-submit",
+      "order": 3,
+      "name": "先期工程細部設計成果提出",
+      "bureauTargetDate": "2027-07-31",
+      "internalTargetDate": "2027-06-30",
+      "responsibleUnits": "設計、專管、分局土建科",
+      "note": "成果提出，非細部設計核定。",
+      "status": "待辦",
+      "actualDate": "",
+      "sourcePage": 1
+    },
+    {
+      "id": "north-cv01-accelerated-cost-review-agreement",
+      "order": 4,
+      "name": "先期工程經費審議經工程會同意",
+      "bureauTargetDate": "2027-09-30",
+      "internalTargetDate": "2027-08-15",
+      "responsibleUnits": "鐵道局、分局土建科",
+      "note": "文件估計審查期程約4個月，需與4/15報交通部之轉陳及審查起算核對。",
+      "status": "待辦",
+      "actualDate": "",
+      "sourcePage": 1
+    },
+    {
+      "id": "north-cv01-accelerated-tender-announcement",
+      "order": 5,
+      "name": "先期工程公告招標",
+      "bureauTargetDate": "2027-10-31",
+      "internalTargetDate": "2027-09-01",
+      "responsibleUnits": "分局土建科、鐵道局",
+      "note": "建議經費審議期間提前公開閱覽；正式公告招標須於經費審議獲同意及細設核定後辦理。116/9/1提前於局控期限且晚於分局經費審議目標，但非無條件可公告。",
+      "status": "待辦",
+      "actualDate": "",
+      "sourcePage": 1
+    },
+    {
+      "id": "north-cv01-accelerated-award",
+      "order": 6,
+      "name": "先期工程決標",
+      "bureauTargetDate": "2028-01-31",
+      "internalTargetDate": "2027-11-30",
+      "responsibleUnits": "鐵道局",
+      "note": "預留約3個月辦理等標、開標、評選、決標及簽約作業；依使用者定義僅以決標登錄，不另設議價。",
+      "status": "待辦",
+      "actualDate": "",
+      "sourcePage": 2
+    },
+    {
+      "id": "north-cv01-accelerated-construction-start",
+      "order": 7,
+      "name": "先期工程開工",
+      "bureauTargetDate": "2028-03-31",
+      "internalTargetDate": "2027-12-31",
+      "responsibleUnits": "得標廠商、分局土建科",
+      "note": "文件載決標後1個月內開工；分局趕辦日期以116/11/30決標為前提。",
+      "status": "待辦",
+      "actualDate": "",
+      "sourcePage": 2
+    }
+  ]
+}
