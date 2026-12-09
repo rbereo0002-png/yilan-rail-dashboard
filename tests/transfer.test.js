@@ -29,7 +29,17 @@ test('transfer topic includes initial controls and Nov20 follow-up without losin
  assert.equal(current.dashboard.executiveItems.some(x=>x.id===next.id),false);
  const latest=current.kpiControls.find(x=>x.id==='north-yilan-hsr-transfer-revision-1151127');
  assert.equal(latest.due,'2026-11-27');
- assert.equal(latest.actualDate,'');
+ assert.equal(latest.actualDate,'2026-11-26');
+ assert.equal(latest.actualMilestoneReached,false);
+ const after=calculateModel(p,'2026-12-09');
+ const submitted=after.kpiControls.find(x=>x.id===latest.id);
+ assert.equal(submitted.actualMilestoneReached,true);
+ assert.equal(submitted.followUpOpen,true);
+ assert.equal(submitted.computedStatus,'後續列管');
+ assert.equal(submitted.closedDate,'');
+ assert.match(submitted.actualNote,/1150052089/);
+ assert.equal(submitted.children.length,9);
+ assert.ok(after.dashboard.executiveItems.some(x=>x.id===submitted.id));
  assert.equal(current.dashboard.executiveItems.some(x=>x.id===latest.id),true);
  assert.equal(next.followUpControlId,latest.id);
  assert.equal(latest.children.length,9);
