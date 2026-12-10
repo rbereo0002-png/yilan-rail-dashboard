@@ -1307,7 +1307,20 @@
     "calendarConfirmedThrough": "",
     "note": "每月10日前（如遇假日得順延）。預設次月10日為上月月報管制基準；首期涵蓋期間及10日是否含當日由機關確認，必要時調整本期日期。法定假日及補班請核對並登錄。"
   },
-  "monthlyReports": {},
+  "monthlyReports": {
+    "2026-10": {
+      "note": "115/11/5世曦函送，實際收文日未載；依審查意見修正，複審無意見；115/12/4正式核定。",
+      "reviewDate": "",
+      "submitDate": "",
+      "documentRef": "世曦鐵道字第1150048547號（115/11/5）；鐵道東土字第1153202020號（115/12/4）",
+      "approvalDate": "2026-12-04",
+      "resubmitDate": "",
+      "submitLetterDate": "2026-11-05",
+      "revisionRequestDate": "",
+      "proposedApprovalDate": "2026-12-04",
+      "approvalEvidenceStatus": "issued"
+    }
+  },
   "meetingRecords": [
     {
       "id": "north-meeting-1151102-pcm-integration",
