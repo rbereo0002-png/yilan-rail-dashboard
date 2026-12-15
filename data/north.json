@@ -1264,6 +1264,20 @@
       "branchTargetDate": "2027-12-31",
       "bureauTargetDate": "2028-03-31",
       "internalTargetDate": "2027-12-31"
+    },
+    {
+      "id": "north-risk-plan-B-review-1151222",
+      "category": "審查追蹤（非KPI）",
+      "name": "北段風險評估實施計畫書(B版)各單位複審",
+      "targetDate": "",
+      "internalTargetDate": "2026-12-22",
+      "source": "世曦115/12/14世曦鐵道字第1150055396號函，擬轉各單位複審書函（待核發）",
+      "scope": "北段",
+      "status": "B版已函送／擬於115/12/22前複審（尚待書函核發）",
+      "actualDate": "",
+      "actualNote": "",
+      "note": "B版115/12/14來函。擬轉PCM、綜合科、機電科、運務及安全衛生科、工事科等約一週複審，結果彙送土建軌道科；針對未修正／待釐清事項以承辦人溝通、世曦抽換B版處理，不新增正式審查意見。12/22僅管理預估，正式函發後再依實際核定期限更新。",
+      "linkedReviewId": "designRiskPlan"
     }
   ],
   "constructionPackages": [],
@@ -1352,12 +1366,20 @@
   ],
   "versionTracking": {
     "designRiskPlan": {
-      "currentVersion": "A",
-      "currentDue": "2026-11-17",
-      "currentSubmittedDate": "2026-11-16",
-      "currentStatus": "A版已於115/11/17函送各單位審查／115/11/26前回復審查意見",
-      "history": [],
-      "requirement": "契約生效日115/09/18＋60日曆天＝115/11/17；世曦115/11/16提送A版，提前1日，未逾期。此為A版原契約期限，日後B版應另依正式通知訂定送審期限，舊版保留歷程。",
+      "currentVersion": "B",
+      "currentDue": "2026-12-15",
+      "currentSubmittedDate": "2026-12-14",
+      "currentStatus": "B版已於115/12/14函送，較指定12/15期限提前1日；待PCM及各科複審，尚未核定",
+      "history": [
+        {
+          "version": "A",
+          "submittedDate": "2026-11-16",
+          "contractDue": "2026-11-17",
+          "status": "已依115年12月4日鐵道東土字第1153202121號函彙整審查意見，要求於12月15日前修正B版；原A版提出與11月17日各單位複審歷程保留。",
+          "source": "世曦鐵道字第1150050172號函；鐵道東土字第1150005284號書函；鐵道東土字第1153202121號函"
+        }
+      ],
+      "requirement": "原A版契約期限115/11/17，已於115/11/16提送；A版審查後依115/12/4鐵道東土字第1153202121號函通知B版於115/12/15前修正送審。世曦115/12/14世曦鐵道字第1150055396號函送B版，提前1日。B版是否符合各意見待複審，未核定。",
       "contractEffectiveDate": "2026-09-18",
       "contractDays": 60,
       "contractDue": "2026-11-17",
@@ -1365,15 +1387,15 @@
       "submissionLate": false,
       "activeReview": {
         "type": "agency-opinions",
-        "status": "A版已函送各單位審查／待115/11/26前回復審查意見",
-        "dueDate": "2026-11-26",
-        "deadlineConfirmed": true,
+        "status": "B版已提送／擬轉PCM及各科約1週複審（書函待核發）",
+        "dueDate": "2026-12-22",
+        "deadlineConfirmed": false,
         "completedDate": "",
-        "issuedDate": "2026-11-17",
-        "referenceNumber": "鐵道東土字第1150005284號",
-        "evidenceStatus": "issued",
-        "source": "115年11月17日鐵道東土字第1150005284號書函（上傳正式抄本），115年11月26日前回復RBH-2-D09-02審查意見表",
-        "linkedControlId": "north-risk-plan-A-review-1151126"
+        "issuedDate": "",
+        "referenceNumber": "",
+        "evidenceStatus": "draft",
+        "source": "世曦115/12/14世曦鐵道字第1150055396號函送B版；擬以書函轉PCM及本分局各科複審，期限暫訂115/12/22，正式核發前僅列管理預估。",
+        "linkedControlId": "north-risk-plan-B-review-1151222"
       }
     },
     "execPlan": {
@@ -1633,6 +1655,21 @@
       ],
       "note": "1.工程設計執行服務計畫書；2.補充測量工作計畫書；3.補充地質調查工作計畫書；4.管線調查工作計畫書；5.鄰近建物及結構物調查工作計畫書；6.價值工程研析工作計畫書；7.出流管制計畫工作計畫書。設計階段風險評估實施計畫書另案提送，不屬本批七份。",
       "sourceFile": "世曦115/11/25世曦鐵道字第1150051845號函及七份A版附件；1150005464-001 (2).xml說明一"
+    },
+    {
+      "id": "north-ceci-1150055396-risk-B",
+      "direction": "incoming",
+      "documentDate": "2026-12-14",
+      "documentNumber": "世曦鐵道字第1150055396號",
+      "sender": "台灣世曦工程顧問股份有限公司",
+      "recipient": "正本：交通部鐵道局東部工程分局；副本：林同棪工程顧問股份有限公司（含附件）",
+      "subject": "北段設計階段工程施工風險評估實施計畫書（B版）提送",
+      "status": "已函送／待複審，尚未核定",
+      "relatedRuleIds": [
+        "designRiskPlan"
+      ],
+      "note": "依本分局115/12/4鐵道東土字第1153202121號函修正；原定115/12/15前提送，世曦115/12/14提送B版，提前1日。附各科及PCM審查意見答覆表與B版計畫書。擬轉各單位約1週複審，以協調抽換B版修正為優先，勿先認定全案核定。",
+      "sourceFile": "1150055396.di；1150055396_風險評估實施計畫書B版.pdf"
     }
   ],
   "transferHistory": [
