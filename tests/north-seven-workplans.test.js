@@ -4,9 +4,10 @@ import {readFileSync} from 'node:fs';
 import {normalizeProject} from '../store.js';
 import {calculateModel} from '../model.js';
 import {tableMarkup} from '../views.js';
+import {withNorthRiskA} from './fixtures/review-history.js';
 
 const source=()=>JSON.parse(readFileSync(new URL('../data/north.json',import.meta.url),'utf8'));
-const model=(date='2026-11-25')=>calculateModel(normalizeProject(source(),'north'),date);
+const model=(date='2026-11-25')=>calculateModel(normalizeProject(withNorthRiskA(source()),'north'),date);
 const ids=['execPlan','surveyPlan','geoPlan','utilityPlan','north-adjacent-building-plan','north-value-engineering-plan','north-runoff-control-work-plan'];
 
 test('Nov25 seven A-version work plans remain independent, and risk study stays on its previous separate review',()=>{

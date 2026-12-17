@@ -37,7 +37,7 @@ test('executive dashboard provides one-frame detail switching and return-to-over
 
 test('executive dashboard shares the production project model instead of duplicating calculations',()=>{
   const js=read('dashboard.js');
-  assert.match(js,/import \{normalizeProject\} from '\.\/store\.js'/);
+  assert.match(js,/import \{normalizeProject\} from '\.\/store\.js(?:\?[^']+)?'/);
   assert.match(js,/import \{calculateModel\} from '\.\/model\.js(?:\?[^']+)?'/);
   assert.doesNotMatch(js,/function calculateSchedule|function calculatePayments/);
 });

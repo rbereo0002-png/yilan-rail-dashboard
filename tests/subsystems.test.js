@@ -23,6 +23,7 @@ test('north-only same-platform subsystem is hidden when showing south',()=>{
 test('operator and executive load the same approved online JSON without writing browser data',()=>{
  const app=read('app.js'),dash=read('dashboard.js');
  assert.match(app,/loader:loadJSON,storage:null,readOnly:true/);
- assert.match(dash,/normalizeProject\(await loadJSON\(p\.data\),p\.id\)/);
+ assert.match(dash,/normalizeProject\(await loadPublishedProject\(p,loadJSON\),p\.id\)/);
+ assert.match(read('store.js'),/normalizeProject\(await loadPublishedProject\(entry,this\.loader\), id\)/);
  assert.doesNotMatch(dash,/localStorage\.setItem/);
 });

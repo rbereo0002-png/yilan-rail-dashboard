@@ -1,3 +1,4 @@
+import {loadPublishedProject} from './public-progress.js?v=20261217-public-progress';
 import {YilanRules} from './rules.js';
 import {validDate} from './dates.js';
 
@@ -182,7 +183,7 @@ export class ProjectStore {
       let data;
       if (!this.readOnly && !remoteOnly && this.drafts.has(id)) data = this.drafts.get(id);
       else {
-        data = normalizeProject(await this.loader(entry.data), id);
+        data = normalizeProject(await loadPublishedProject(entry,this.loader), id);
         if (request !== this.request) return false;
         this.rememberAmounts(data);
       }
@@ -210,7 +211,7 @@ export class ProjectStore {
     if (!this.catalog.projects.some(p => p.id === project.id)) throw new Error('匯入標段不在專案清單');
     const request = ++this.request;
     const entry = this.catalog.projects.find(p => p.id === project.id);
-    const remote = normalizeProject(await this.loader(entry.data), project.id);
+    const remote = normalizeProject(await loadPublishedProject(entry,this.loader), project.id);
     if (request !== this.request || this.readOnly) return false;
     this.rememberAmounts(remote);
     project = normalizeProject(this.protectAmounts(project),project.id);

@@ -12,7 +12,9 @@ export function currentReviewState(record={},base={},today=''){
   const returnRef=record.currentReturnRef||last.reviewLetterNumber||'';
   const draftReturn=Boolean(returnDate && !record.currentReturnedDate && isDraftEvidence(returnRef));
   const evidenceStatus=record.returnEvidenceStatus || (draftReturn?'draft':returnDate?'unverified':'not-applicable');
-  const due=record.currentDue||base.contractDue||'';
+  const dueKind=history.length>0 || version!=='A'?'revision':'contract';
+  // An unknown revision deadline must not reuse the first contractual due date.
+  const due=record.currentDue||(dueKind==='contract'?base.contractDue:'')||'';
   const activeAction=record.activeReview||null;
   const actionDue=activeAction?.dueDate||'';
   const actionStatus=activeAction?.status||'';
@@ -22,7 +24,6 @@ export function currentReviewState(record={},base={},today=''){
   const actionType=activeAction?.type||'';
   const actionCompleted=Boolean(activeAction?.completedDate);
   const actionOverdueDays=!actionCompleted && actionDue && today && actionDue<today && actionDeadlineConfirmed ? utcDays(actionDue,today):0;
-  const dueKind=history.length>0 || version!=='A'?'revision':'contract';
   const deadlineConfirmed=dueKind==='contract' || record.deadlineConfirmed===true || (evidenceStatus==='issued' && record.deadlineConfirmed!==false);
   const overdueDays=!submitted && !approval && deadlineConfirmed && due && today && due<today?utcDays(due,today):0;
   let code,label;

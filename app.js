@@ -1,7 +1,7 @@
-import {ProjectStore} from './store.js';
-import {calculateModel} from './model.js?v=20261125-seven-plans';
+import {ProjectStore} from './store.js?v=20261217-public-progress';
+import {calculateModel} from './model.js?v=20261217-public-progress';
 import {todayLocal, signingState, SIGN_DATE_WARNING} from './dates.js';
-import {renderModel, renderNavigation, exportHTML} from './views.js?v=20261125-seven-plans';
+import {renderModel, renderNavigation, exportHTML} from './views.js?v=20261217-public-progress';
 
 const $ = id => document.getElementById(id);
 let store, model, lastDownloadURL;

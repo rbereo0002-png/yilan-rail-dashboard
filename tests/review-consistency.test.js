@@ -4,11 +4,13 @@ import {readFileSync} from 'node:fs';
 import {normalizeProject} from '../store.js';
 import {calculateModel} from '../model.js';
 import {tableMarkup} from '../views.js';
+import {withNorthRiskA,withSouthB} from './fixtures/review-history.js';
 const get=id=>normalizeProject(JSON.parse(readFileSync(new URL('../data/'+id+'.json',import.meta.url),'utf8')),id);
 const m=(id,date='2026-11-19')=>calculateModel(get(id),date);
+const historicalNorth=(date='2026-11-19')=>calculateModel(withNorthRiskA(get('north')),date);
 
 test('north A-version risk: 11/16 received, 11/17 contract deadline, 11/26 opinions are three distinct fields',()=>{
- const model=m('north');
+ const model=historicalNorth();
  const review=model.currentReviews.find(x=>x.id==='designRiskPlan');
  assert.ok(review);
  assert.equal(review.version,'A');
@@ -36,7 +38,7 @@ test('north A-version risk: 11/16 received, 11/17 contract deadline, 11/26 opini
 });
 
 test('once north review opinion is due, expiry counts only as review, not contract or management KPI',()=>{
- const model=m('north','2026-11-27');
+ const model=historicalNorth('2026-11-27');
  const x=model.currentReviews.find(x=>x.id==='designRiskPlan');
  assert.equal(x.actionOverdueDays,1);
  assert.equal(x.overdueDays,0);
@@ -71,7 +73,7 @@ test('the submission of an unresolved transfer study or held meeting is not prem
 });
 
 test('south review B histories retain their current B submission deadline without fabricating agency response deadline',()=>{
- const south=m('south');
+ const south=calculateModel(withSouthB(get('south')),'2026-11-19');
  assert.equal(south.currentReviews.length,5);
  for(const review of south.currentReviews){
    assert.equal(review.version,'B');
@@ -82,7 +84,7 @@ test('south review B histories retain their current B submission deadline withou
 });
 
 test('one agency review response deadline has one consistent current-action ID in both dashboard work streams',()=>{
- const model=m('north');
+ const model=historicalNorth();
  const ids=model.dashboard.executiveItems.filter(x=>x.reviewId==='designRiskPlan');
  const work=model.dashboard.workViews.due14.filter(x=>x.reviewId==='designRiskPlan');
  assert.equal(ids.length,1);
@@ -93,7 +95,7 @@ test('one agency review response deadline has one consistent current-action ID i
 });
 
 test('north issued review confirmation and 11/17 draft are distinct correspondence events',()=>{
- const p=get('north');
+ const p=withNorthRiskA(get('north'));
  const issued=p.correspondenceRecords.find(x=>x.id==='north-risk-A-review-user-confirmed-1151126');
  const draft=p.correspondenceRecords.find(x=>x.id==='north-1151117-risk-review-draft');
  assert.ok(issued);
