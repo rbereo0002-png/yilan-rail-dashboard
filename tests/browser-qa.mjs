@@ -39,6 +39,10 @@ async function operator(width,height){
  for(const txt of await southRows.allTextContents()){assert.match(txt,/C版/);assert.match(txt,/12月23日|12\/23/);}
  assert.match(await page.locator('#insuranceTable').innerText(),/2026-12-07/);
  assert.match(await page.locator('#monthlyReportTable').innerText(),/2026-12-17/);
+ await page.locator('[data-module="payment"]').click();
+ const paid=page.locator('#paymentTable [data-payment-id="design-sign"]');
+ assert.match(await paid.innerText(),/已撥付/);
+ assert.match(await paid.innerText(),/2026\/12\/17/);
  await page.locator('#projectSelect').selectOption('north');
  await page.waitForFunction(()=>document.querySelectorAll('#revisionTrackingTable [data-revision-node-id]').length===8 && document.querySelector('#revisionTrackingTable')?.textContent?.includes('12/22'));
  await page.locator('[data-module="transfer"]').click();
@@ -72,6 +76,9 @@ async function executive(width,height){
    await page.locator('.exec-nav [data-view="'+view+'"]').click();
    assert.ok((await page.locator('#viewBody').innerText()).length>30,view+' should render content');
  }
+ await page.locator('.exec-nav [data-view="payment"]').click();
+ const paymentCard=page.locator('.detail-card').filter({has:page.locator('h3',{hasText:'南段｜付款概況'})});
+ assert.match(await paymentCard.innerText(),/已撥付，確認日 2026\/12\/17/);
  await page.locator('.exec-nav [data-view="transfer"]').click();
  const transferText=await page.locator('#viewBody').textContent();
  assert.match(transferText,/11\/27/,'executive has Nov27 due date');

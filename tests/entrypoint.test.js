@@ -17,7 +17,7 @@ test('homepage has one module entrypoint, local assets exist and legacy handlers
 });
 test('all production modules resolve and contain no observer/timer patch or global state',()=>{
   const visited=new Set();
-  function visit(path){if(visited.has(path))return;visited.add(path);const src=read(path);
+  function visit(path){path=path.split('?')[0];if(visited.has(path))return;visited.add(path);const src=read(path);
     assert.doesNotMatch(src,/MutationObserver|setInterval\s*\(|setTimeout\s*\(|window\.(?:rows|current|computeSchedule)/,path);
     for(const [,file] of src.matchAll(/from\s+['"]\.\/([^'"]+)['"]/g)){assert.ok(existsSync(new URL(`../${file}`,import.meta.url)));visit(file);}
   }

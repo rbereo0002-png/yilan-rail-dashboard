@@ -8,7 +8,9 @@ const validMonth=x=>typeof x==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x);
 const only=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).every(k=>keys.includes(k));
 const date=x=>typeof x==='string'&&validDate(x);
 function assertSummary(s){
- if(!only(s,['schemaVersion','projectId','revision','asOf','reviews','insurance','monthlyReport','geotechnicalAccess'])||s.schemaVersion!==1||s.projectId!=='south'||!Number.isInteger(s.revision)||s.revision<1||!date(s.asOf)||!Array.isArray(s.reviews)||!Array.isArray(s.insurance)||s.geotechnicalAccess!=='pending')throw new Error('公開進度摘要格式有誤');
+ if(!only(s,['schemaVersion','projectId','revision','asOf','reviews','insurance','monthlyReport','geotechnicalAccess','paymentConfirmations'])||s.schemaVersion!==1||s.projectId!=='south'||!Number.isInteger(s.revision)||s.revision<1||!date(s.asOf)||!Array.isArray(s.reviews)||!Array.isArray(s.insurance)||s.geotechnicalAccess!=='pending')throw new Error('公開進度摘要格式有誤');
+ const confirmations=s.paymentConfirmations??[];
+ if(!Array.isArray(confirmations)||confirmations.length>1||confirmations.some(x=>!only(x,['paymentId','confirmedDate'])||x.paymentId!=='design-sign'||!date(x.confirmedDate)||x.confirmedDate>s.asOf))throw new Error('公開付款狀態摘要欄位有誤');
  const seen=new Set();
  for(const r of s.reviews){
    if(!only(r,['id','version','submittedDate','revisionDue','revisionDueConfirmed','reviewDue'])||!planIds.has(r.id)||seen.has(r.id)||!/^([A-Z])$/.test(r.version)||!date(r.submittedDate)||!date(r.reviewDue)||r.reviewDue<r.submittedDate||typeof r.revisionDueConfirmed!=='boolean'||(r.revisionDueConfirmed?!date(r.revisionDue):r.revisionDue!==null))throw new Error('公開審查摘要欄位有誤');
@@ -23,6 +25,7 @@ function assertSummary(s){
 export function applyPublicProgress(base,summary){
  assertSummary(summary);if(base?.id!=='south')throw new Error('公開摘要標段識別錯誤');
  const p=structuredClone(base);
+ p.paymentConfirmations=Object.fromEntries((summary.paymentConfirmations||[]).map(x=>[x.paymentId,{status:'paid',confirmedDate:x.confirmedDate}]));
  p.versionTracking??={};
  for(const r of summary.reviews){
    const previous=p.versionTracking[r.id]||{};

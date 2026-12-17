@@ -1,7 +1,7 @@
-import {ProjectStore} from './store.js?v=20261217-public-progress';
-import {calculateModel} from './model.js?v=20261217-public-progress';
+import {ProjectStore} from './store.js?v=20261217-payment-confirmation';
+import {calculateModel} from './model.js?v=20261217-payment-confirmation';
 import {todayLocal, signingState, SIGN_DATE_WARNING} from './dates.js';
-import {renderModel, renderNavigation, exportHTML} from './views.js?v=20261217-public-progress';
+import {renderModel, renderNavigation, exportHTML} from './views.js?v=20261217-payment-confirmation';
 
 const $ = id => document.getElementById(id);
 let store, model, lastDownloadURL;
