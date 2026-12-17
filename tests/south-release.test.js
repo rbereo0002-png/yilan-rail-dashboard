@@ -35,3 +35,22 @@ test('public progress only overlays approved fields, leaving base data unchanged
  assert.deepEqual(await loadPublishedProject({id:'south',data:'base',publicProgress:'data/south-public-progress.json'},async path=>path==='base'?b:s),p);
  const next=structuredClone(b);next.versionTracking.execPlan.currentVersion='D';assert.equal(applyPublicProgress(next,s).versionTracking.execPlan.currentVersion,'D');
 });
+
+test('payment confirmation is keyed to the existing first design payment and does not rewrite contractual estimates',()=>{
+ const p=model(),base=calculateModel(normalizeProject(source(),'south'),'2026-12-17');
+ const item=p.payments.byId['design-sign'];
+ assert.equal(item.paidConfirmedDate,'2026-12-17');
+ assert.equal(p.payments.confirmed.length,1);
+ assert.equal(item.ratio,10);
+ assert.equal(item.amount,base.payments.byId['design-sign'].amount);
+ assert.equal(item.payDate,base.payments.byId['design-sign'].payDate);
+ assert.deepEqual(p.payments.totals,base.payments.totals);
+ assert.equal(p.payments.confirmed[0].paymentId,'design-sign');
+ assert.match(tableMarkup(p).paymentTable,/已撥付/);
+ assert.match(tableMarkup(p).paymentTable,/確認日：2026\/12\/17/);
+ assert.equal(calculateModel(normalizeProject(applyPublicProgress(source(),summary()),'south'),'2026-12-16').payments.confirmed.length,0);
+ const s=summary();
+ assert.throws(()=>applyPublicProgress(source(),{...s,paymentConfirmations:[{paymentId:'design-sign',confirmedDate:'2026-12-17',paidAmount:100}]}));
+ assert.throws(()=>applyPublicProgress(source(),{...s,paymentConfirmations:[{paymentId:'design-sign',confirmedDate:'2026-12-18'}]}));
+ assert.throws(()=>applyPublicProgress(source(),{...s,paymentConfirmations:[{paymentId:'unknown',confirmedDate:'2026-12-17'}]}));
+});

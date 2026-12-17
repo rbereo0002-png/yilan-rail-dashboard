@@ -9,7 +9,7 @@ const percent = n => `${Number(n).toFixed(2)}%`;
 const $ = id => document.getElementById(id);
 const text = (id,value) => {const el=$(id); if(el) el.textContent=value;};
 const html = (id,value) => {const el=$(id); if(el) el.innerHTML=value;};
-const tierNames = {ready:'已達請款條件',forecast:'管理預估付款',external:'尚待外部條件'};
+const tierNames = {ready:'已達請款條件（含已撥付）',forecast:'管理預估付款',external:'尚待外部條件'};
 const dueNames = {contract:'契約期限',management:'管理預估期限',external:'外部／條件式'};
 const duePill = item => `<span class="timeline-pill deadline-${item.dueType}">${dueNames[item.dueType]}</span>`;
 const statusPill = item => `<span class="timeline-pill ${item.status.cls}">${e(item.status.text)}</span>`;
@@ -66,7 +66,7 @@ export function tableMarkup(model, editable = false) {
     `基準偏移 ${item.forecastShift} 日<br>${statusPill(item)}`,e(item.payment || '—')
   ],`data-node-id="${e(item.id)}"`));
   const paymentRows = model.payments.list.map(payment => tr([
-    e(payment.category),e(payment.name),`<span class="payment-tier-pill payment-tier-${payment.tier}">${tierNames[payment.tier]}</span>`,
+    e(payment.category),e(payment.name),`<span class="payment-tier-pill payment-tier-${payment.tier}">${payment.paidConfirmedDate?'已撥付':tierNames[payment.tier]}</span>${payment.paidConfirmedDate?'<br>確認日：'+fmt(payment.paidConfirmedDate):''}`,
     percent(payment.ratio),fmt(payment.triggerDate),fmt(payment.payDate),money(payment.amount),
     payment.designCumulative == null ? '—' : percent(payment.designCumulative),payment.year || '—',e(payment.note)
   ],`data-payment-id="${e(payment.paymentId)}" data-payment-tier="${payment.tier}"`));
@@ -105,7 +105,7 @@ export function tableMarkup(model, editable = false) {
     contractRuleTable:tableHTML(['類別','工作／成果','前置節點','期限性質','起算日','契約期限','管理預估期限','實際提送','實際核定','狀態','付款連動'],ruleRows),
     dependencyTable:tableHTML(['類別','工作／成果','前置節點','期限性質','契約日數','管理基準日期','目前提送預估／實際','延誤判讀','付款連動'],dependencyRows),
     paymentTable:tableHTML(['類別','付款條件','付款性質','比例','條件日期（實際／預估）','預估付款日','預估金額','設計累計','年度','備註'],paymentRows),
-    yearSummary:tableHTML(['年度','已達條件金額','管理預估金額','合計','筆數'],yearRows.length ? yearRows : [tr(['目前沒有可推估付款日之資料','—','—','—','—'])]),
+    yearSummary:tableHTML(['年度','已達條件預估金額（含已撥付）','管理預估金額','合計','筆數'],yearRows.length ? yearRows : [tr(['目前沒有可推估付款日之資料','—','—','—','—'])]),
     ...(model.project.id === 'north' ? {
     transferStudyTable:tableHTML(['契約子成果','依據／期限','實際提送','實際核定','狀態'],(model.specialDeliverables || []).filter(isTransferControl).map(x=>tr([e(x.name),e(x.note)+'<br>'+fmt(x.parentDue),fmt(x.actualSubmitDate),fmt(x.actualApprovalDate),e(x.status)]))),
     transferControlTable:tableHTML(headers,model.kpiControls.filter(isTransferControl).map(item=>controlRow({...item,computedStatus:transferStatus(item)}))),
@@ -227,7 +227,7 @@ function renderDashboard(model) {
   text('wbOpenCount',d.workbenchCounts.open);
   text('wbCompletedCount',d.workbenchCounts.completed);
   html('ovStageList',d.stages.map(x=>`<div class="stage-item"><span>${e(x.name)}</span><b>${x.completed}/${x.total}</b></div>`).join(''));
-  document.querySelector('.payment-kpis').innerHTML=Object.entries(model.payments.totals).map(([tier,t])=>`<div class="payment-kpi"><span>${tierNames[tier]}</span><b>${t.count} 項</b><small>${money(t.amount)} 元</small></div>`).join('')+`<div class="payment-kpi"><span>最近預估付款日</span><b>${fmt(model.payments.nextPayDate)}</b></div>`;
+  document.querySelector('.payment-kpis').innerHTML=Object.entries(model.payments.totals).map(([tier,t])=>`<div class="payment-kpi"><span>${tierNames[tier]}</span><b>${t.count} 項</b><small>${money(t.amount)} 元</small></div>`).join('')+(model.payments.confirmed.length?`<div class="payment-kpi"><span>已確認撥付</span><b>${model.payments.confirmed.length} 項</b><small>詳付款明細</small></div>`:'')+`<div class="payment-kpi"><span>最近未撥付預估付款日</span><b>${fmt(model.payments.nextPayDate)}</b></div>`;
   const c=model.summary.counts;
   document.querySelector('#contractRuleControl .timeline-kpis').innerHTML=[['目前標段',e(model.project.name)],['履約階段',e(d.phaseLabel)],['已正式起算成果',`${d.started} 項`],['尚待起算成果',`${d.notStarted} 項`],['已起算契約期限節點',`${c.contract} 項`],['管理預估節點',`${c.management} 項`],['外部／條件式節點',`${c.external} 項`],['目前已起算之最末契約期限',fmt(model.summary.lastContract)]].map(([label,value])=>`<div><span>${label}</span><b>${value}</b></div>`).join('');
 }
@@ -236,7 +236,7 @@ function renderTimeline(model) {
   text('tlStartDate',fmt(model.schedule.awardDate));text('tlForecastFinish',fmt(model.summary.lastForecast));
   text('tlDelayDays',`${model.summary.maxShift} 日`);text('tlAffectedCount',`${model.summary.affected.length} 項`);
   html('delayImpactBox',model.summary.affected.length ? model.summary.affected.map(x=>{const details=[x.submitDelay>0?`提送逾期 ${x.submitDelay} 日`:null,(x.reviewDelay>0||x.reviewOverdueDays>0)?`${x.pcmReviewContract ? 'PCM契約審查逾期' : '審查超過管理目標'} ${Math.max(x.reviewDelay,x.reviewOverdueDays||0)} 日`:null,x.forecastShift>0?`管理基準偏移 ${x.forecastShift} 日`:null].filter(Boolean).join('；');return `<div class="delay-item"><div><b>${e(x.name)}</b><span>${details}</span></div><strong>${x.forecastShift>0?`+${x.forecastShift} 日`:'—'}</strong><small>管理基準 ${fmt(x.baselineDue)} → 目前 ${fmt(x.forecastDue)}</small></div>`;}).join('') : '<div class="delay-ok">目前沒有已登錄日期造成的基準偏移或審查超時；未提送之契約逾期請見總覽。</div>');
-  html('paymentMilestoneStrip',model.payments.list.map(p=>`<div class="pay-node payment-${p.tier}" data-payment-id="${e(p.paymentId)}"><div class="pay-dot"></div><b>${e(p.category)}｜${e(p.name)}</b><span>${percent(p.ratio)}｜${money(p.amount)} 元</span><small>條件：${fmt(p.triggerDate)}<br>付款：${fmt(p.payDate)}</small><em class="payment-tier-strip-tag">${tierNames[p.tier]}</em></div>`).join(''));
+  html('paymentMilestoneStrip',model.payments.list.map(p=>`<div class="pay-node payment-${p.tier}" data-payment-id="${e(p.paymentId)}"><div class="pay-dot"></div><b>${e(p.category)}｜${e(p.name)}</b><span>${percent(p.ratio)}｜${money(p.amount)} 元</span><small>條件：${fmt(p.triggerDate)}<br>預估付款：${fmt(p.payDate)}${p.paidConfirmedDate?'<br>撥付確認：'+fmt(p.paidConfirmedDate):''}</small><em class="payment-tier-strip-tag">${p.paidConfirmedDate?'已撥付':tierNames[p.tier]}</em></div>`).join(''));
   const items=[...model.schedule.list.filter(x=>!model.project.versionTracking?.[x.id] && (x.baselineDue || x.forecastDue || x.actualApproval)), ...currentReviewGanttRows(model)];
   const dates=items.flatMap(x=>[x.baselineStart,x.baselineDue,x.forecastStart,x.forecastDue,x.actualApproval]).filter(Boolean).sort();
   if (!dates.length) {html('ganttChart','<div class="timeline-empty">尚無足夠日期可繪製甘特圖。</div>');return;}

@@ -1,8 +1,8 @@
-import {loadPublishedProject} from './public-progress.js?v=20261217-public-progress';
+import {loadPublishedProject} from './public-progress.js?v=20261217-payment-confirmation';
 import {sharedTopicKey,groupSharedControls,uniqueControlKey} from './shared-controls.js';
 import {isTransferControl,transferStatus,transferHistoryItems} from './transfer-controls.js?v=20261123-transfer-timeline';
-import {normalizeProject} from './store.js?v=20261217-public-progress';
-import {calculateModel} from './model.js?v=20261217-public-progress';
+import {normalizeProject} from './store.js?v=20261217-payment-confirmation';
+import {calculateModel} from './model.js?v=20261217-payment-confirmation';
 import {formatDate as fmt,todayLocal,daysBetween,addDays} from './dates.js';
 
 const $=id=>document.getElementById(id);
@@ -342,16 +342,17 @@ function renderReview(){
 }
 function renderPayment(){
   $('viewTitle').textContent='經費／付款';
-  $('viewHint').textContent='顯示已達條件、管理預估與尚待外部條件之設計／調查付款摘要。';
+  $('viewHint').textContent='顯示設計／調查付款預估及已確認撥付的辦理狀態；預估金額不代表實發金額。';
   const cards=['south','north'].map(id=>{
     const m=models[id],t=m.payments.totals;
     return `<section class="detail-card"><h3>${m.project.name}｜付款概況</h3>
       <div class="payment-grid">
-        <div class="money-box"><span>已達請款條件</span><b>${money(t.ready.amount)} 元</b><small>${t.ready.count} 項</small></div>
+        <div class="money-box"><span>已達請款條件（含已撥付）</span><b>${money(t.ready.amount)} 元</b><small>${t.ready.count} 項</small></div>
         <div class="money-box"><span>管理預估付款</span><b>${money(t.forecast.amount)} 元</b><small>${t.forecast.count} 項</small></div>
         <div class="money-box"><span>尚待外部條件</span><b>${money(t.external.amount)} 元</b><small>${t.external.count} 項</small></div>
       </div>
-      <div class="focus-box"><strong>最近預估付款日</strong><p>${fmt(m.payments.nextPayDate)}</p></div>
+      ${m.payments.confirmed.length?`<div class="focus-box"><strong>已確認撥付（${m.payments.confirmed.length} 項）</strong>${m.payments.confirmed.map(p=>`<p>${esc(p.category)}｜${esc(p.name)}：已撥付，確認日 ${fmt(p.paidConfirmedDate)}</p>`).join('')}</div>`:''}
+      <div class="focus-box"><strong>最近未撥付預估付款日</strong><p>${fmt(m.payments.nextPayDate)}</p></div>
     </section>`;
   }).join('');
   $('viewBody').innerHTML=`<div class="detail-grid">${cards}</div>`;

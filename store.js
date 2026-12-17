@@ -1,4 +1,4 @@
-import {loadPublishedProject} from './public-progress.js?v=20261217-public-progress';
+import {loadPublishedProject} from './public-progress.js?v=20261217-payment-confirmation';
 import {YilanRules} from './rules.js';
 import {validDate} from './dates.js';
 
