@@ -8,6 +8,7 @@ import {calculateSchedule} from '../schedule-engine.js';
 import {calculateSupervision} from '../supervision-engine.js';
 import {addDays,addWorkdays,validDate} from '../dates.js';
 import {tableMarkup,exportHTML,quickEntryMarkup} from '../views.js';
+import {withSouthB} from './fixtures/review-history.js';
 const fixture = id => {
   const data=JSON.parse(readFileSync(new URL(`../data/${id}.json`,import.meta.url)));
   if (id === 'south') data.milestones.actualSignDate='';
@@ -90,7 +91,7 @@ test('pre-sign risk plan remains in special tracking instead of formal 30-day or
   assert.equal(m.dashboard.workViews.due14.some(x=>x.id==='designRiskPlan'),false);
 });
 test('daily queue priority remains sorted and never repeats superseded A editions',()=>{
- const p=signed('south');
+ const p=withSouthB(signed('south'));
  p.rows.execPlan_submit='2026-10-20';p.rows.surveyPlan_submit='2026-11-10';
  const m=model(normalizeProject(p),'2026-11-25');
  const priorities=m.dashboard.attention.map(x=>x.attentionPriority);

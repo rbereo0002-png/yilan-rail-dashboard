@@ -1,7 +1,8 @@
+import {loadPublishedProject} from './public-progress.js?v=20261217-public-progress';
 import {sharedTopicKey,groupSharedControls,uniqueControlKey} from './shared-controls.js';
 import {isTransferControl,transferStatus,transferHistoryItems} from './transfer-controls.js?v=20261123-transfer-timeline';
-import {normalizeProject} from './store.js';
-import {calculateModel} from './model.js?v=20261125-seven-plans';
+import {normalizeProject} from './store.js?v=20261217-public-progress';
+import {calculateModel} from './model.js?v=20261217-public-progress';
 import {formatDate as fmt,todayLocal,daysBetween,addDays} from './dates.js';
 
 const $=id=>document.getElementById(id);
@@ -379,7 +380,7 @@ async function init(){
   const catalog=await loadJSON('projects.json');
   const today=todayLocal();
   for(const p of catalog.projects){
-    const data=normalizeProject(await loadJSON(p.data),p.id);
+    const data=normalizeProject(await loadPublishedProject(p,loadJSON),p.id);
     models[p.id]=calculateModel(data,today);
   }
   restoreFontSize();

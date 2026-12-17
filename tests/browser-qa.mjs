@@ -5,7 +5,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 const base='http://127.0.0.1:8765/';
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}: {})});
 const errors=[];
 async function navigate(page,path){
  let response;
@@ -30,8 +30,17 @@ async function operator(width,height){
    }
  }
  await page.locator('#projectSelect').selectOption('south');
+ await page.waitForFunction(()=>document.querySelector('[data-module="transfer"]')?.hidden||getComputedStyle(document.querySelector('[data-module="transfer"]')).display==='none');
  assert.equal(await page.locator('[data-module="transfer"]').isHidden(),true);
+ await page.locator('[data-module="review"]').click();
+ await page.waitForFunction(()=>document.querySelectorAll('#revisionTrackingTable [data-revision-node-id]').length===8);
+ const southRows=page.locator('#revisionTrackingTable [data-revision-node-id]');
+ assert.equal(await southRows.count(),8,'eight south C-version review items');
+ for(const txt of await southRows.allTextContents()){assert.match(txt,/C版/);assert.match(txt,/12月23日|12\/23/);}
+ assert.match(await page.locator('#insuranceTable').innerText(),/2026-12-07/);
+ assert.match(await page.locator('#monthlyReportTable').innerText(),/2026-12-17/);
  await page.locator('#projectSelect').selectOption('north');
+ await page.waitForFunction(()=>document.querySelectorAll('#revisionTrackingTable [data-revision-node-id]').length===8 && document.querySelector('#revisionTrackingTable')?.textContent?.includes('12/22'));
  await page.locator('[data-module="transfer"]').click();
  assert.ok(await page.locator('#transferControl').isVisible());
  const transferCurrent=await page.locator('#transferControlTable').textContent();
@@ -43,8 +52,8 @@ async function operator(width,height){
  await page.locator('[data-module="review"]').click();
  assert.ok(await page.locator('#revisionTrackingControl').isVisible());
  const reviewText=await page.locator('#revisionTrackingControl').innerText();
- assert.match(reviewText,/11\/26/,'north risk review due date visible in operator page');
- assert.match(reviewText,/已函送/,'north actual review stage visible in operator page');
+ assert.match(reviewText,/12\/22/,'north risk B provisional review date visible in operator page');
+ assert.match(reviewText,/B版/,'north risk B-version actual review stage visible in operator page');
  for(const name of ['工程設計執行服務計畫書','補充測量工作計畫書','補充地質調查工作計畫書','管線調查工作計畫書','鄰近建物及結構物調查工作計畫書','價值工程研析工作計畫書','出流管制計畫工作計畫書']) assert.ok(reviewText.includes(name),name+' present in review');
  assert.match(reviewText,/12\/03/,'provisional Dec3 reply date visible');
  assert.match(reviewText,/待核發|擬稿/,'provisional letter is not reported as issued');
@@ -69,8 +78,12 @@ async function executive(width,height){
  assert.match(transferText,/1153202038/,'executive history can query draft-letter reference');
  await page.locator('.exec-nav [data-view="review"]').click();
  const reviewText=await page.locator('#viewBody').innerText();
- assert.match(reviewText,/11\/26/,'north risk review due date visible in executive page');
- assert.match(reviewText,/已函送/,'north risk review stage visible in executive page');
+ assert.match(reviewText,/12\/22/,'north risk B provisional review date visible in executive page');
+ assert.match(reviewText,/B版/,'north risk B-version review stage visible in executive page');
+ const southCard=page.locator('.detail-card').filter({has:page.locator('h3',{hasText:'南段｜現行版本送審'})});
+ const southRows=southCard.locator('.list-row');
+ assert.equal(await southRows.count(),8,'eight south current review rows in executive view');
+ for(const txt of await southRows.allTextContents()){assert.match(txt,/C版/);assert.match(txt,/12月23日|12\/23/);}
  for(const name of ['工程設計執行服務計畫書','補充測量工作計畫書','補充地質調查工作計畫書','管線調查工作計畫書','鄰近建物及結構物調查工作計畫書','價值工程研析工作計畫書','出流管制計畫工作計畫書']) assert.ok(reviewText.includes(name),name+' present in review');
  assert.match(reviewText,/12\/03/,'provisional Dec3 reply date visible');
  assert.match(reviewText,/待核發|擬稿/,'provisional letter is not reported as issued');

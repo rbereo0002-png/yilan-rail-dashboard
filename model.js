@@ -1,4 +1,4 @@
-import {latestReviewItems} from './review-workflow.js?v=20261125-seven-plans';
+import {latestReviewItems} from './review-workflow.js?v=20261217-public-progress';
 import {calculateSchedule} from './schedule-engine.js';
 import {calculatePayments} from './payment-engine.js';
 import {daysBetween, todayLocal, SIGN_DATE_WARNING} from './dates.js';

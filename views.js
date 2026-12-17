@@ -1,4 +1,4 @@
-import {latestReviewItems,currentReviewGanttRows} from './review-workflow.js?v=20261125-seven-plans';
+import {latestReviewItems,currentReviewGanttRows} from './review-workflow.js?v=20261217-public-progress';
 import {isTransferControl,transferStatus,transferHistoryItems} from './transfer-controls.js?v=20261123-transfer-timeline';
 import {formatDate as fmt, daysBetween, addDays} from './dates.js';
 

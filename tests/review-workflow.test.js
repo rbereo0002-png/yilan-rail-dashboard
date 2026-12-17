@@ -54,3 +54,9 @@ test('current Gantt displays only B review action, with A edition reachable via 
  assert.equal(gantt[0].dueType,'external');
  assert.equal(items[0].history[0].version,'A');
 });
+
+
+test('未知C版修正提送期限不使用A版原契約期限，已確認複審日期仍保留',()=>{
+ const state=currentReviewState({currentVersion:'C',currentDue:'',deadlineConfirmed:false,currentSubmittedDate:'2026-12-15',history:[{version:'A',submittedDate:'2026-11-02'},{version:'B'}],activeReview:{dueDate:'2026-12-23',deadlineConfirmed:true}},{contractDue:'2026-11-03'},'2026-12-17');
+ assert.equal(state.due,'');assert.equal(state.contractDue,'2026-11-03');assert.equal(state.actionDue,'2026-12-23');assert.equal(state.code,'under-review');assert.equal(state.overdueDays,0);
+});
